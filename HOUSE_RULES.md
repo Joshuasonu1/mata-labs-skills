@@ -8,3 +8,6 @@ Every speech piece must start after the previous sentence ends and end only wher
 - The police-uniform portrait on the event banner is NOT confirmed as him: do not use it as his image.
 - DSk (Dr Sravan Dasoju) is the podium speaker in clips c01 and c02 (user-confirmed).
 - Claude cannot identify people by face; only use identifications the user gives.
+
+## Rule: India maps must follow the official map of India (29 Nov 2026)
+Every India map in any reel or design must show India's official boundaries: full Jammu & Kashmir (including PoK and Gilgit-Baltistan), Ladakh including Aksai Chin, and Arunachal Pradesh. Default Natural Earth / world map data uses de facto borders and is not acceptable. Use the Natural Earth India point-of-view boundaries (`ne_10m_admin_0_countries_ind`) and check the outline before rendering.
