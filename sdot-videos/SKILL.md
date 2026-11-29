@@ -62,3 +62,7 @@ Starter template: copy the latest approved project (Reel 2 `sdot_reel2_compromis
 
 ## India map rule (from the user, 29 Nov 2026): always the official map of India
 Any India map must show India's official boundaries: all of Jammu & Kashmir including PoK/Gilgit-Baltistan, Ladakh including Aksai Chin, Arunachal Pradesh. Natural Earth's default admin layers draw de facto lines and are WRONG for SDOT. Use the India point-of-view file `ne_10m_admin_0_countries_ind` (natural-earth-vector repo, 10m_cultural) for the outline (`tools/make_india.py`), attach the gap areas to the bordering states, and draw J&K + Ladakh as one shape (no internal line to get wrong). Check the rendered outline before any render.
+
+## Colour + music rules (user, 29 Nov 2026, Reels 3-4)
+- Use BOTH logo colours, with meaning: logo blue #2F367A (lift to #3B4597 on the dark card, outlines/labels #7F8AE0) = what exists today / base values; SDOT orange = what is new or changing. Blue pills, panels and progress track; orange for added seats, jumps and verdicts.
+- Background music stays soft: ~17-20 LU under the VO (bed integrated ~-42 LUFS against VO ~-25 before mastering). No mysterious/eerie beds and no cheesy corporate tracks. The user now chooses music on Envato Elements and sends the file; when asked, give Envato links (news / explainer / tech-news categories) and measure the track with earshot before mixing.
