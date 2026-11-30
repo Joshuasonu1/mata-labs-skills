@@ -67,3 +67,13 @@ A premium paper-based documentary animation: handcrafted magazine collage + anim
 - Consistent vertical rhythm: stacked strips use the same gap; rows of cards share a top edge and equal spacing.
 - Keep the caption band (centre ~y 780-900 in the SDOT card) clear of content, and keep every strip inside the card (check the right edge on long strips).
 - Check a contact sheet of every beat for overflow, collisions and alignment before the full render.
+
+## Texture recipe, part 2 (studied from "How to Add Paper Textures in Procreate", RetroSupply Co., 30 Nov 2026)
+- Colour lives IN the paper: set colour fills to Multiply over the paper so fibres and flecks show through; never leave a perfectly flat digital fill.
+- Ink fade: every solid ink area (strips, tiles, bars, numbers) gets tiny paper-coloured specks punched through and slightly gritty edges, as if the ink is worn.
+- Keep texture as separate, adjustable layers: paper texture, "adjust texture" (fibres/mottle) and "ink fade". Dial each one's opacity; duplicate a layer to double its strength.
+- Shading with halftone dots (small multiplied dots fading in from one side) instead of smooth gradients, used on the accent colour.
+- A limited palette reads as authentic print (Vox: black + one accent; SDOT: navy + orange + charcoal on off-white).
+- Finishing effects on Multiply: faint age/discolouration stains and a glue mark along one edge of the sheet.
+- Check with the texture off and on: the "on" version must feel printed, not dirty.
+- In code (SDOT paper kit, src/paper.tsx): InkFade (feTurbulence specks + mottle + fibre filters), Halftone (radial-gradient dot mask), stains + glue edge in Canvas.
