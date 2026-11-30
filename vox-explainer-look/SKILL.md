@@ -1,6 +1,6 @@
 ---
 name: vox-explainer-look
-description: Give an explainer reel or video the Vox documentary look: dark relief maps with flat country fills and box labels, year/chapter tags over B&W archive, moving textured articles with highlighted lines, icons-as-actors on maps, big serif keyword type, interview lower thirds. Use when someone says "make it like Vox", "Vox style", "explainer style like Vox/GeoStrata", or asks how to make maps, articles or archive footage look documentary.
+description: "Give an explainer reel or video the Vox documentary look: dark relief maps with flat country fills and box labels, year/chapter tags over B&W archive, moving textured articles with highlighted lines, icons-as-actors on maps, big serif keyword type, interview lower thirds. Use when someone says \"make it like Vox\", \"Vox style\", \"explainer style like Vox/GeoStrata\", or asks how to make maps, articles or archive footage look documentary."
 ---
 
 # Vox explainer look
