@@ -1,0 +1,52 @@
+# Vox-style paper cutout animation: design and animation guide (from the user, 30 Nov 2026)
+
+## Creative direction
+Vox-inspired explanatory journalism: paper cutout animation, layered editorial illustration, collage storytelling, 2.5D parallax, documentary explanation, animated maps, photographs, labels and type. It must feel like a professional documentary explainer: never a children's cartoon or a PowerPoint.
+
+## Paper aesthetic
+The whole scene is a handcrafted editorial paper collage on a large paper canvas: textured paper backgrounds; cutout photographs with slightly imperfect edges; torn-paper transitions; layered paper illustrations; paper strips and annotation labels; newspaper clippings and printed photos; hand-cut shapes and illustrated objects; subtle paper shadows; slightly rough, organic edges.
+
+## Layers and 2.5D depth
+Build every scene from independent layers and animate them separately:
+1. background paper texture
+2. secondary illustrations and patterns
+3. main photograph or subject cutout
+4. supporting objects and map elements
+5. labels, headlines and typography
+6. foreground paper strips and annotations
+Use slow push-ins, sideways moves, parallax, perspective shifts, layered zoom transitions, subtle rotation and float. Avoid excessive 3D.
+
+## Animation techniques
+- Paper reveal: sheets slide in to reveal information.
+- Cutout reveal: photos appear as if cut from print and placed on the canvas.
+- Torn paper transition: a torn edge reveals the next scene.
+- Paper layer movement: elements slide, rotate and overlap.
+- Push and pull: camera moves create depth between foreground and background.
+- Typography reveal: masks, slides and paper-strip reveals.
+- Map construction: maps build progressively from paper shapes, labels, borders and markers.
+- Collage assembly: photos, illustrations and text assemble into one composition.
+
+## Typography
+Bold condensed headlines; clean sans-serif supporting text; large numerical highlights; newspaper-style captions; small annotation labels; underlines, circles and arrows for emphasis. Always readable and balanced.
+
+## Colour and texture
+Warm off-white paper, beige and cream, charcoal black, muted red, dark blue, mustard yellow, desaturated photo colour. Realistic paper grain, subtle print imperfections, natural shadows. Do not overdo texture or make it look dirty.
+
+## Storytelling structure
+1. Introduce the subject with a strong visual.
+2. Reveal context through paper layers.
+3. Bring in supporting photos and illustrations.
+4. Animate the data, maps or statistics.
+5. Explain connections with arrows, labels and diagrams.
+6. End on a clear visual conclusion.
+Visuals follow the narration; no decorative animation.
+
+## Technical quality
+1920x1080, 16:9 for documentary videos (SDOT reels stay 1080x1920, 9:16: apply everything else unchanged); smooth 24 or 30 fps; natural easing; consistent shadows and light; high-quality paper textures; clean masks and compositing; professional SFX: paper rustle, page turns, soft impacts, slides, whooshes.
+
+## Do / Don't
+DO: make every scene a physical paper collage; use layers for depth; combine photography with illustration; purposeful camera moves; make information easy to understand; keep one consistent editorial language.
+DON'T: generic cartoons; random floating icons; excessive transitions; PowerPoint-style animation; flat everything; heavy 3D; plain text on a blank background.
+
+## Goal
+A premium paper-based documentary animation: handcrafted magazine collage + animated newspaper illustration + documentary photography + sophisticated 2.5D motion. Priorities: storytelling, clarity, paper texture, layered composition, cinematic movement.
