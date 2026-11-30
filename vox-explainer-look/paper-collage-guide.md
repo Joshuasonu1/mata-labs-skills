@@ -42,7 +42,7 @@ Warm off-white paper, beige and cream, charcoal black, muted red, dark blue, mus
 Visuals follow the narration; no decorative animation.
 
 ## Technical quality
-1920x1080, 16:9 for documentary videos (SDOT reels stay 1080x1920, 9:16: apply everything else unchanged); smooth 24 or 30 fps; natural easing; consistent shadows and light; high-quality paper textures; clean masks and compositing; professional SFX: paper rustle, page turns, soft impacts, slides, whooshes.
+1080x1920, 9:16 vertical (user, 30 Nov 2026: every video is 9:16; compose layers, camera moves and type for a vertical frame); smooth 24 or 30 fps; natural easing; consistent shadows and light; high-quality paper textures; clean masks and compositing; professional SFX: paper rustle, page turns, soft impacts, slides, whooshes.
 
 ## Do / Don't
 DO: make every scene a physical paper collage; use layers for depth; combine photography with illustration; purposeful camera moves; make information easy to understand; keep one consistent editorial language.
