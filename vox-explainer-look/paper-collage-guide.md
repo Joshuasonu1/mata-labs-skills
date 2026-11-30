@@ -50,3 +50,20 @@ DON'T: generic cartoons; random floating icons; excessive transitions; PowerPoin
 
 ## Goal
 A premium paper-based documentary animation: handcrafted magazine collage + animated newspaper illustration + documentary photography + sophisticated 2.5D motion. Priorities: storytelling, clarity, paper texture, layered composition, cinematic movement.
+
+## Texture recipe (studied frame by frame from "Here's how Vox make their articles stand out", Denys Zhylin, 30 Nov 2026)
+- Base sheet: cool off-white (#ECEBE6), not cream; a faint paper scan multiplied on top (~30 %).
+- Security-paper lines: fine wavy horizontal guilloche lines across the whole sheet, ~13 px apart, grey, ~20 % opacity.
+- Folds: one vertical and one horizontal crease (thin dark line + light highlight beside it), like a sheet folded in quarters.
+- Ghost article: a huge, faded serif article set behind everything (~4 % opacity, slightly blurred, rotated ~-5 deg). It is texture, never readable content.
+- Dust and specks: a few dozen tiny dark dots; a soft diagonal light band across the sheet; a gentle inner vignette.
+- Ink: big black display type gets print misregistration (red offset left, cyan offset right, 2 px) and slight speckle.
+- Documents: high-contrast B&W, stacked-sheet edges, rough deckle border, on charcoal; zoom in and out; highlight only the line being read (yellow in Vox, SDOT orange for SDOT).
+- Keep it subtle: textures sit under the content; if a texture becomes readable or busy, lower it.
+
+## Alignment rules (user note, 30 Nov 2026: "don't forget alignment")
+- One margin (60 px inside the card) for every left-aligned element, or the centre axis for hero objects. Nothing floats in between.
+- Rotations of paper pieces stay small (0 to 2 deg, photos up to ~2 deg); no random tilts.
+- Consistent vertical rhythm: stacked strips use the same gap; rows of cards share a top edge and equal spacing.
+- Keep the caption band (centre ~y 780-900 in the SDOT card) clear of content, and keep every strip inside the card (check the right edge on long strips).
+- Check a contact sheet of every beat for overflow, collisions and alignment before the full render.
