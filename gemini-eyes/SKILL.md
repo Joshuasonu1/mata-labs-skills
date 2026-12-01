@@ -12,7 +12,8 @@ The user pays for Gemini and does not want paid API use (2026-12-01). Use gemini
 2. YouTube: paste the public link with the brief (the ASK text in scripts/gemini.py) and ask Gemini to say plainly if it only read the transcript or metadata.
 3. Local files: the built-in browser has no file upload. Claude in Chrome's `file_upload` takes up to 10 MB a call, so shrink a copy with ffmpeg first. Ask the user before switching to Chrome.
 4. Never click Upgrade, change settings, or open/delete the user's other chats.
-5. Measure cuts locally with `gemini.py check <file>` (no key needed).
+5. Tested 2026-12-01 on a 23 s YouTube reel (Gemini Hydrogen): it reads real frames but only about 1 per second, so it missed whole sub-second shots (ORDER NOW, MORE). Use it for overview and text; get every fast cut from real frames. Its audio notes were not verified. Use a normal chat; temporary chat is untested with YouTube.
+6. Measure cuts locally with `gemini.py check <file>` (no key needed).
 
 ## Optional API route (only if the user asks for it)
 Key: read only from the GEMINI_API_KEY environment variable. Never ask for it in chat, print it, or save it in a file (skills sync to GitHub). If missing, tell the user to make one at https://aistudio.google.com/apikey and save it themselves.
