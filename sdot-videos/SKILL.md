@@ -47,6 +47,9 @@ Use real recordings (Openverse/Freesound CC0 or CC BY, credited in CREDITS.md); 
 Music: neutral documentary underscore (soft cinematic pads/strings), steady, about 18-22 dB under the VO and ducked. Not eerie drones, not piano-led, no risers or sub-bass drops unless asked. Approved bed: "Ambient Documentary | Cinematic background" by tyops (CC BY 4.0, Freesound via Openverse), looped with an 8 s crossfade and gain-ridden so it never swells; gentle 4-6 dB dips at turning points only.
 Approved SFX kit (all real, in the KrishnaWater project `public/sfx/`): UI Button Click (pops), Click_1 (number landings; also pitched up per tick for the rising count), Keyboard Typing (typed words), Underlining Stroke on Paper (strike-throughs, line draws), fast and slow marker strokes (highlighter), Sliding Envelope + Newspaper page drop (paper documents), stock water filling + Short Riser (filling tank), Soft Cinematic Impact (turning points), es-stamp (stamps), whoosh.soft / Whoosh_Simple (splits, timelines, smear). Rising count: ticks every ~45-90 ms that rise in pitch (x1 -> x1.9) and level (-30 -> -22 dBFS) across the whole time the value or bar is rising, then a click at -17 to -19 dBFS on the landing frame.
 
+## Style reference: @sdot.in (user, 5 Dec 2026)
+SDOT's own verified Instagram, https://www.instagram.com/sdot.in/, is the style reference for every SDOT post. It uses the wordmark at the top, paper-textured cards, archive photos with date and place tags, orange and navy data graphics (state maps, seat counts, day grids), bold condensed headlines, and Telugu-POV explainers. Match its established look; when in doubt, open the latest grid. Never post to it unless the user approves that post in writing.
+
 ## Delivery note
 List the layout used, source for every fact and clip, items still needing approval (logo asset, fonts, polaroid vs source-tag style, Telugu font), and the EDL for re-runs.
 
