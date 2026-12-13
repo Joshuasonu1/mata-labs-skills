@@ -25,7 +25,7 @@ Pipe frames to ffmpeg from **Bash** (Windows PowerShell 5.1 corrupts binary pipe
 ```
 
 ## Limits
-- Examples are 16:9. A 9:16 reel needs the camera mapping and pixel size changed in the C++ (not yet tested); don't just crop without checking framing.
+- Examples are 16:9. For 9:16, don't crop: copy `main.cpp`, set `height=width*16/9`, multiply both screen coordinates passed to `picture()` by a zoom factor (lamp: 2.0), relax the width-multiple-of-16 check so 1080 passes. Check stills at a few frames first. A working copy is `examples/wet-enamel/vertical.cpp` (`ZOOM=2.0 ./out/vert.exe all 1080`), 1080x1920.
 - Library builds (`print_study.py`) call `clang++` and `bash build.sh`; only the standalone example has been tested on Windows.
 - No sound: add it in the normal SFX pass.
 - Real people, footage, captions and Telugu text stay in Remotion; use these clips as inserts.
