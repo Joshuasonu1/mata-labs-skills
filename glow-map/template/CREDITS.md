@@ -1,0 +1,2 @@
+- Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (https://s2maps.eu), contains modified Copernicus Sentinel data 2016. CC BY 4.0.
+- Outlines: (c) OpenStreetMap contributors, ODbL.
