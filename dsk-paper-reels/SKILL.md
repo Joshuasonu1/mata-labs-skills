@@ -12,3 +12,9 @@ Working folder with all pictures: `C:\Users\hello\Downloads\dsk mass reel\dsk_pr
 4. `bash mk.sh page.html prefix frames voice.wav "Name"` renders 30 fps in 3 parts (about 1 min) and builds sound: effects are placed from the movements, from the user's own sfx folder, plus the Investigation track. Then `bash lvl.sh prefix "Name"` sets about -14 LUFS.
 
 Rules: "Dr. Dasoju Sravan Kumar", never Professor. No slash wipes, X marks or caption boxes. Photos when names are spoken, credited on screen. Source line with every number. Text between y 250 and 1520. Not the notebook look.
+
+## Paper colour and Urdu (27 Dec 2026)
+- Sir approved the GREY crumpled paper (`paper_grey.jpg`, from `vox_paper_ready.jpg`), not the light warm one. Compare the first still with the approved sheet before rendering.
+- Urdu page: set `window.URDU=1` before `eng.js`. It mirrors the layout, uses Nastaliq at 0.65 size and keeps numbers left to right. Examples: `r1ur.html`, `r2ur.html`.
+- Time Urdu voices with `alur.py` (romanised words). Keep Nastaliq lines about 220px apart and slabs narrow enough to miss faces.
+- `#src` is a flex box: wrap two-line sources in one `<div>` or the credit runs into the date.
