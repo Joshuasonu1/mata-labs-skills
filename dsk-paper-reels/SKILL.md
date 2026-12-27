@@ -18,3 +18,10 @@ Rules: "Dr. Dasoju Sravan Kumar", never Professor. No slash wipes, X marks or ca
 - Urdu page: set `window.URDU=1` before `eng.js`. It mirrors the layout, uses Nastaliq at 0.65 size and keeps numbers left to right. Examples: `r1ur.html`, `r2ur.html`.
 - Time Urdu voices with `alur.py` (romanised words). Keep Nastaliq lines about 220px apart and slabs narrow enough to miss faces.
 - `#src` is a flex box: wrap two-line sources in one `<div>` or the credit runs into the date.
+
+## Speaker banner and Telugu script (27 Dec 2026, chosen by the user)
+- Every DSK reel: banner option C, `ban.css` + `ban.js` (DSK cut-out photo, name, role, live voice wave, whole video). Wave data: `python wvgen.py voice.wav wv_x.js`. Urdu flips it.
+- Telugu versions use Telugu letters, never Roman. Headings Ramabhadra (ascent-override 100%, descent-override 75% or letters look cut), captions Nirmala UI Bold. Set `window.LANG='te'`.
+- No separate name strap and no second big DSK photo; the closing scene shows the CM.
+- `mkban.py` shows how a finished page is converted. Show a sample before redoing all videos.
+- Never name a helper `wave.py`: it breaks `auto.py` (Python's own `wave` module).

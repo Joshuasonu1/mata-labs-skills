@@ -1,0 +1,9 @@
+@font-face{font-family:Rb;src:url(a/Ramabhadra-Regular.ttf);ascent-override:100%;descent-override:75%}@font-face{font-family:Nt;font-weight:100 900;src:local("Nirmala UI Bold"),local("NirmalaUI-Bold")}
+body.te{font-family:In,Nt}.te .bd,.te #cap,.te #src{font-family:In,Nt}.te .bd{letter-spacing:0;font-size:30px}
+.h.te{font-family:Rb,An;line-height:1.45!important;text-transform:none;margin-top:.02em}.hl.te{background-position:0 58%}.sl.te{line-height:1.3!important;padding:0 30px}
+#ban{position:absolute;inset:0;z-index:55}#ban i{position:absolute;display:block;border-radius:9px;width:9px}#ban b{position:absolute;left:400px;top:1316px;font-size:29px;font-weight:800;color:#ffe042;line-height:1.4;white-space:nowrap}#ban b span{color:#fff;font-size:22px;font-weight:600;margin-inline-start:14px}
+body #cap{left:400px;width:630px;text-align:left;top:1358px;line-height:1.24}body #src{left:400px;width:630px;justify-content:flex-start;text-align:left;top:1486px;height:42px;font-size:19px;line-height:1.15}
+.te #cap{line-height:1.34}.te #ban b{font-family:Rb;font-weight:400;font-size:30px}.te #ban b span{font-family:In,Nt}
+body.ur #cap{left:50px;text-align:right;top:1350px;line-height:1.75}body.ur #src{left:50px;font-size:18px;line-height:1.25;top:1488px;height:44px;text-align:right}
+body.ur #ban b{left:auto;right:400px;top:1294px;direction:rtl;font-family:Nq;font-size:28px;line-height:1.9}body.ur #ban b span{font-size:20px}
+body.ur #ban b{top:1300px;font-size:25px;line-height:1.7}body.ur #cap{top:1364px;line-height:1.6}body.ur #src{top:1500px;height:40px}
