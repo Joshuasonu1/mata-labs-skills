@@ -1,0 +1,14 @@
+@font-face{font-family:An;src:url(a/anton-latin-ext.woff2);unicode-range:U+0100-02FF,U+20A0-20CF}@font-face{font-family:An;src:url(a/anton-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:In;font-weight:100 900;src:url(a/inter-latin-ext.woff2);unicode-range:U+0100-02FF,U+20A0-20CF}@font-face{font-family:In;font-weight:100 900;src:url(a/inter-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:In;color:#162C46;background:#EAE6DF}
+#stage{position:absolute;inset:-20px;padding:0}.sc{position:absolute;left:0;top:0;width:1120px;height:1960px;background:url(a/paper_warm.jpg) center/cover}.sc.navy{background:url(a/navy_bg.jpg) center/cover}.sc.pink{background:#E90878}
+.in{position:absolute;left:20px;top:20px;width:1080px;height:1920px;transform-origin:540px 760px}.edge{position:absolute;left:0;top:-52px;width:1120px}
+.e{position:absolute;width:max-content;will-change:transform}.e img{display:block}
+.h{font-family:An;text-transform:uppercase;line-height:1.06;white-space:nowrap;width:max-content}
+.hl{background:linear-gradient(#ffe042,#ffe042) 0 82%/0% 54% no-repeat;padding:0 16px;margin-left:-16px}
+.sl{padding:8px 34px 14px;box-shadow:0 16px 26px #0006}.bd{background:#E90878;color:#fff;font-weight:800;font-size:27px;letter-spacing:.07em;padding:12px 20px}
+.nt .h{margin:auto}.nt{background:#fff;color:#162C46;padding:22px 34px;box-shadow:0 16px 26px #0005;text-align:center}
+#foot{position:absolute;left:-20px;top:1255px;width:1120px;z-index:50}#fb{position:absolute;left:0;top:1500px;width:1080px;height:420px;z-index:49;background:#10223a}
+#cap,#src{position:absolute;left:70px;width:940px;text-align:center;z-index:60;text-wrap:balance}#cap{top:1396px;font-weight:800;font-size:50px;line-height:1.2;color:#fff}#cap b{color:#ffe042}#src{top:1318px;font-weight:600;font-size:25px;line-height:1.25;color:#dfe6ee;height:64px;display:flex;align-items:center;justify-content:center}
+.st{display:flex;align-items:center;gap:20px;background:#fff;color:#162C46;padding:12px 34px 12px 12px;box-shadow:0 14px 26px #0006}.st i{width:112px;height:112px;background:#E90878;overflow:hidden;position:relative;display:block}.st i img{position:absolute;width:205px;left:-50px;top:2px}.st b{font-size:38px;display:block;line-height:1.15}.st small{font-size:25px;font-weight:600}
+.dots{background:radial-gradient(#E90878 32%,transparent 34%) 0 0/22px 22px;border-radius:50%}
