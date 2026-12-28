@@ -22,3 +22,8 @@ Trim to the steady part.
 ## Gotchas
 - Never add `-map 0:v:0` next to a filter_complex output: the raw video becomes the first stream.
 - Avoid children's faces and private moments by default.
+
+## Grid reel, all clips of one place (grid_reel.py, 28 Dec 2026)
+Feedback on the carousel: lines must NOT be drawn from the top or the side. They surface slowly from low to higher transparency in soft patches, with a TV look (small colour split, soft glow, slow bright band, faint scan lines), so the viewer wonders if they were always there. Then the flicker starts with one or two squares and spreads. Use this look for any new grid piece.
+- `grid_reel_cut.sh` makes graded 1080x1920 shots s/01.mp4...; each must cover previous flicker + clean + fade + flicker frames, or it freezes.
+- `python grid_reel.py 0 0 t.jpg check` shows one change; then render ranges in parallel and concat.
