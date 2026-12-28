@@ -1,0 +1,24 @@
+---
+name: travel-letters-and-grid
+description: Make personal travel Instagram posts from raw footage - a beat-synced reel where a place name fills with clips letter by letter then flies into fast cuts, and carousel videos where a thin grid draws over the photo and flickering squares reveal the next slide. Also fixes raw Insta360 .insv dual-fisheye clips. Use for travel reels, "2026 in 30 seconds" style, grid flicker carousel, or cutting a reel to a given song.
+---
+# Travel letters reel + grid carousel
+Work on copies; source folders are read-only. Scripts here are worked examples: change clip names, word and paths.
+
+## Beat-synced reel (letters_reel.py, beat_grid.py)
+1. Convert the user's song to mono 22050 wav. Find the drop from kick peaks (<150 Hz), then `python beat_grid.py m.wav <from> <to>` prints beat length, first beat, BPM.
+2. Count everything in beats: B(k)=round(k*period*30). Letters on beats 0,2,4,6,8, hold, zoom beats 14-16, full screen exactly on the drop (beat 16), then 1-beat and half-beat cuts, 8-beat ending with title and fade.
+3. Start the song at drop - 16*period. Letter clips play in blended slow motion so none freezes; check each clip is long enough.
+4. Verify: re-run beat_grid on the final audio and compare cut frames with kicks (aim under 1 frame, 33 ms).
+
+## Grid carousel (grid_carousel.py)
+`python grid_carousel.py A.mp4 B.mp4|- out.mp4 seed`. 1080x1350, 10 s: clean image 2.5 s, vertical lines top to bottom, horizontal lines right to left, then right-side squares flicker to the next slide. Stages must not overlap. Last slide has no grid.
+
+## Insta360 .insv
+Lens halves are rotated. Fix before v360:
+`split[a][b];[a]crop=iw/2:ih:0:0,transpose=1[l];[b]crop=iw/2:ih:iw/2:0,transpose=2[r];[l][r]hstack,v360=dfisheye:flat:ih_fov=204:iv_fov=204:...`
+Trim to the steady part.
+
+## Gotchas
+- Never add `-map 0:v:0` next to a filter_complex output: the raw video becomes the first stream.
+- Avoid children's faces and private moments by default.
