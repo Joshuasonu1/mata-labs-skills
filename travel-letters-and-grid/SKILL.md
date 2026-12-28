@@ -12,7 +12,7 @@ Work on copies; source folders are read-only. Scripts here are worked examples: 
 4. Verify: re-run beat_grid on the final audio and compare cut frames with kicks (aim under 1 frame, 33 ms).
 
 ## Grid carousel (grid_carousel.py)
-`python grid_carousel.py A.mp4 B.mp4|- out.mp4 seed`. 1080x1350, 10 s: clean image 2.5 s, vertical lines top to bottom, horizontal lines right to left, then right-side squares flicker to the next slide. Stages must not overlap. Last slide has no grid.
+`python grid_carousel.py A B|- out.mp4 seed` (names without .mp4, 1188x1486, 10 s+). 1080x1350, 10 s: clean 2.3 s, lines surface slowly with the TV look to about 6 s, then right-side squares flicker to the next slide. Last slide has no grid.
 
 ## Insta360 .insv
 Lens halves are rotated. Fix before v360:
