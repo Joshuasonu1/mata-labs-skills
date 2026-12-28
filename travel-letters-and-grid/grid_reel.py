@@ -1,11 +1,11 @@
 # python grid_reel.py <first transition> <last transition> <out> [check]   transitions 0..n-2, last part also holds the final shot
 import cv2,numpy as np,subprocess,sys
 cv2.setNumThreads(3)
-W,H,C,R=1080,1920,30,53; n=12; FPS=30
+W,H,C,R=1080,1920,30,53; n=15; FPS=30
 # per transition (frames): clean, lines fade in, flicker
-TR=[(60,72,63)]+[(24,48,45)]*(n-2)
-OUT=30; TAIL=135      # lines dissolve after flicker; final hold
-DIR=['r','l','c','r','b','l','c','r','t','l','r']
+TR=[(48,84,63)]+[(24,52,44)]*(n-2)
+OUT=26; TAIL=135      # lines dissolve after flicker; final hold
+DIR=['r','l','b','c','r','l','c','r','t','l','r','b','l','r']
 a0,a1,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; chk=len(sys.argv)>4
 xs=np.round(np.arange(1,C)*W/C).astype(int); ys=np.round(np.arange(1,R)*H/R).astype(int)
 ci=np.arange(W)*C//W; ri=np.arange(H)*R//H
@@ -21,7 +21,7 @@ yy=np.linspace(0,1,H,dtype=np.float32)[:,None]; sm=lambda p:np.clip(p,0,1)**2*(3
 def noise(rng,w,h):
     b=cv2.resize(rng.random((h,w)).astype(np.float32),(W//8,H//8),interpolation=cv2.INTER_CUBIC);return (b-b.min())/np.ptp(b)
 class Rd:
-    def __init__(s,k):s.c=cv2.VideoCapture(f's/{k+1:02d}.mp4');s.l=None
+    def __init__(s,k):s.c=cv2.VideoCapture(f's2/{k+1:02d}.mp4');s.l=None
     def __next__(s):
         ok,f=s.c.read();s.l=f if ok else s.l;return s.l
 def lines(f,A,g,t,N1,N2):
@@ -32,8 +32,8 @@ def lines(f,A,g,t,N1,N2):
     loc=np.clip((A*1.75-field*.95)/.8,0,1); loc=cv2.resize(loc*loc*(3-2*loc),(W,H),interpolation=cv2.INTER_LINEAR)
     band=np.exp(-(((yy-(t*.23)%1.3+.15)/.10)**2)); lum=(.50+.62*band)*(1+.05*np.sin(t*41)+.04*np.sin(t*67))
     m=(loc*lum)[...,None]*A**.6
-    x=f.astype(np.float32); y=x*(1-.42*(core*loc*A**.6)[...,None])          # dark core keeps it visible on sky
-    y+=RGB*m*(np.float32([255,236,214])-y*.55)*.62
+    x=f.astype(np.float32); y=x*(1-.30*(core*loc*A**.6)[...,None])          # dark core keeps it visible on sky
+    y+=RGB*m*(np.float32([255,236,214])-y*.55)*.44
     y*=1-(.045*A*scan*(.4+band))[...,None]                                     # faint scan lines
     return np.clip(y,0,255).astype(np.uint8)
 def push(f,u,z0=1.0,z1=1.05):
