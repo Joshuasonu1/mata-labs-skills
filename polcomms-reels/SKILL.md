@@ -61,3 +61,4 @@ Scripts in `year-recap/` (Viresh sir example, 25.6 s). Year digits stacked 2x2, 
 2. `shots.py` = clip, start, crop. Crop out burned-in logos/captions. `ext.py` cuts them (skips finished ones).
 3. `cap.json` = frame where each tile clip changes scene, so tiles never switch shot on screen. Check wide shots for the same thing.
 4. `python reel.py 0 1 sheet.jpg check`, then render ranges in parallel and concat.
+Use `reel2.py` + `snd2.py` + `lev.py` (v2): cuts are counted in beats, so another song only needs PER and its drop time. The user rejected v1's sounds (UI pops on photos, camera shutters, noise impact). v2 uses page flicks, airy whooshes, one bass hit on the drop.
