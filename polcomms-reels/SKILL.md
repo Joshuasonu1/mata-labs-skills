@@ -54,3 +54,10 @@ For interview cut-downs, rebuttal reels and rally speeches, read `ktr-edit-gramm
 ## Always
 Speech in ANY format (press reel or mass reel with speech elevations): never cut a word, never end a line before the sentence is finished; check every in/out against the audio, not just the transcript (see `reel-production-core` > Speech cuts).
 Verify speaker name, designation and Telugu spelling with the user. MATA Labs stays non-partisan in tone: add no claims, attacks or statistics that were not supplied.
+
+## Year recap ("2026" filled with photos), built 29 Dec 2026
+Scripts in `year-recap/` (Viresh sir example, 25.6 s). Year digits stacked 2x2, each filled with 8 photo cells that change on the beat; on the song's drop: 0.2 s full-screen cuts, then busy shots with 4 photo tiles popping up, then win moments at 0.4 s, and one held hero shot with the name.
+1. Find beat and drop of the song; put the drop at 7.2 s (`snd.py`).
+2. `shots.py` = clip, start, crop. Crop out burned-in logos/captions. `ext.py` cuts them (skips finished ones).
+3. `cap.json` = frame where each tile clip changes scene, so tiles never switch shot on screen. Check wide shots for the same thing.
+4. `python reel.py 0 1 sheet.jpg check`, then render ranges in parallel and concat.
