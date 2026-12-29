@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>FlowForge: raw footage in, reels out</title>
+<meta name="description" content="FlowForge finds the topic, writes the script and cuts the video. You approve every reel before it goes out.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Variable";src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07080c;--ink:#f1f2f7;--dim:#a9adbd;--blue:#2f6bff;--sky:#7ea4ff;--ember:#ff9a4d;--ok:#4ade9b;--pad:clamp(20px,5vw,84px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Inter Variable","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,15,.86),rgba(6,7,15,.66) 26%,rgba(6,7,15,.22) 44%,transparent 56%)}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:6px}
+.skip{position:fixed;left:16px;top:-60px;z-index:20;background:#fff;color:#000;padding:10px 14px;border-radius:8px}.skip:focus{top:16px}
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);background:linear-gradient(rgba(7,8,12,.8),transparent)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,20,.55);color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:rgba(255,255,255,.45)}.btn:active{transform:scale(.98)}
+.btn.main{box-shadow:0 10px 40px -8px rgba(47,107,255,.75),inset 0 1px 0 rgba(255,255,255,.28);background:var(--blue);border-color:var(--blue);color:#fff}.btn.main:hover{background:#4479ff}
+main{position:relative;z-index:2}
+section{min-height:165vh;padding:0 var(--pad)}
+section:last-of-type{min-height:100vh}
+.copy{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:610px;opacity:0;transform:translateY(26px);visibility:hidden;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.on .copy{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+h1,h2{font-weight:640;letter-spacing:-.05em;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(44px,6.2vw,104px)}
+h2{font-size:clamp(42px,5.6vw,88px)}
+.copy p{text-wrap:pretty;margin-top:24px;max-width:43ch;font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:#dfe2ec}
+.w{display:inline-block;overflow:hidden;padding:.06em .05em .16em 0;margin:-.06em -.05em -.16em 0;vertical-align:top}.w>span{display:inline-block;transform:translateY(118%) rotate(5deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.16,1,.3,1)}.on .w>span{transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.state{margin-top:16px;min-height:24px;font-size:15px;color:var(--ok)}
+nav.rail{position:fixed;z-index:9;left:var(--pad);right:var(--pad);bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:min(760px,calc(100vw - var(--pad)*2 - 170px))}
+.rail a{display:block;padding:12px 0 8px;font-size:14px;font-weight:550;color:#aeb3c4;text-decoration:none;text-shadow:0 1px 8px #05060a;transition:color .2s}
+.rail a:hover,.rail a[aria-current]{color:#fff}
+.rail i{display:block;height:3px;margin-bottom:9px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.rail i::after{content:"";display:block;height:100%;border-radius:3px;background:var(--sky);transform-origin:0 0;transform:scaleX(var(--f,0))}
+body::after{content:"";position:fixed;z-index:1;inset:auto 0 0;height:150px;pointer-events:none;background:linear-gradient(transparent,rgba(5,6,11,.88))}
+.motion{position:fixed;z-index:9;right:var(--pad);bottom:26px;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;background:none;border:0;color:#aeb3c4;font:inherit;font-size:14px;font-weight:550;cursor:pointer;text-shadow:0 1px 8px #05060a}
+.motion:hover{color:#fff}.motion svg{width:16px;height:16px;fill:currentColor}.motion .pl,.motion[aria-pressed=true] .pa{display:none}.motion[aria-pressed=true] .pl{display:inline}
+.makes{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:26px;max-width:520px}
+.makes a{display:grid;gap:5px;align-content:start;min-height:68px;padding:13px 0;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.2);color:var(--ink);text-decoration:none;transition:border-color .2s,padding .25s}
+.makes b{font-size:17px;font-weight:620;letter-spacing:-.01em}.makes span{font-size:14px;line-height:1.35;color:#b9bdcc}
+.makes a:hover{border-color:var(--sky);padding-left:8px}
+@media(min-width:801px) and (max-width:1180px){.copy{max-width:43vw}.copy p{max-width:34ch}}
+@media(max-width:800px){.copy{justify-content:flex-end;padding-bottom:max(44px,env(safe-area-inset-bottom));max-width:none}.copy p{margin-top:16px}.row{margin-top:22px}
+.veil{background:linear-gradient(transparent 32%,rgba(5,6,10,.55) 50%,rgba(5,6,10,.93) 74%)}}
+@media(max-width:800px){nav.rail,.motion{z-index:11}nav.rail{top:76px;bottom:auto;gap:6px;max-width:none}header{padding-bottom:62px;background:linear-gradient(rgba(6,7,14,.94) 62%,transparent)}.rail a{color:#d3d7e4}.rail a{padding:8px 0;font-size:12px}.rail i{margin-bottom:7px}
+.motion{right:calc(var(--pad) + 104px);top:16px;bottom:auto;width:44px;height:48px;justify-content:center;padding:0}.motion span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#publish .copy{height:auto;min-height:100svh;padding-top:150px}.row .btn{flex:1 1 auto;padding:0 14px}}
+@media(max-width:800px) and (max-height:700px){h1,h2{font-size:38px}.copy p{font-size:15px;margin-top:12px}.copy{padding-bottom:24px}.makes span{display:none}.makes a{min-height:46px}.makes{margin-top:16px}#publish .copy{padding-top:200px}#publish .row{flex-wrap:nowrap}}
+@media(min-width:801px) and (max-height:640px){h1,h2{font-size:44px}.copy p{margin-top:14px}.row{margin-top:18px}.copy{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w>span,.copy,.btn,.rail *{transition:none}}
+.nogl{background:radial-gradient(70% 60% at 75% 40%,#17338a,transparent),var(--bg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#topic">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#2F6BFF" d="M7 31C9 18 15 9 27 9H62L56.5 21.5C54.6 25.6 51.5 27.5 47.2 27.5H22.5C15.6 27.5 10.6 29 7 31Z"/><path fill="#2F6BFF" d="M2 56C4.5 43.5 10.5 32.5 22 32.5H53L47.8 43.6C46.2 47 43.6 48.5 40 48.5H28.3C26 48.5 24.3 49.6 23.3 51.8L21.1 56Z"/></svg>FlowForge</a>
+<a class="btn" data-app="/">Sign in</a>
+</header>
+<nav class="rail" aria-label="Steps"></nav>
+<button class="motion" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span>Pause motion</span></button>
+<main>
+<section id="top" data-name="Start"><div class="copy"><h1>Raw footage in. Reels out.</h1><p>FlowForge finds the topic, writes the script and cuts the video. You approve it before it goes out.</p><div class="row"><a class="btn main" href="#topic">See how it works</a><a class="btn" data-app="/">Open FlowForge</a></div></div></section>
+<section id="topic" data-name="Topic"><div class="copy"><h2>Pick one story</h2><p>Trend Studio lines up what people are talking about. Choose one or type your own. We'll follow this one: 7&nbsp;vs&nbsp;6.</p></div></section>
+<section id="script" data-name="Script"><div class="copy"><h2>Hear it before you see it</h2><p>The script is written and checked first. Then the voice is recorded, and every cut is timed to the words.</p></div></section>
+<section id="make" data-name="Make"><div class="copy"><h2>Everything meets in the forge</h2><p>Clips, captions, maps, music and sound effects are pulled together into one vertical video.</p></div></section>
+<section id="approve" data-name="Approve"><div class="copy"><h2>Nothing leaves without you</h2><p>Watch the finished reel on your phone or computer, then decide. Try it here.</p><div class="row"><button class="btn main" id="ok">Approve reel</button><button class="btn" id="back">Send it back</button></div><div class="state" role="status" id="state"></div></div></section>
+<section id="publish" data-name="Publish"><div class="copy"><h2>Then make the next one</h2><p>Post to YouTube and Instagram, or download the file. Then start another one here.</p><div class="makes"><a data-app="/autonomous-trend-studio"><b>Trend reel</b><span>From topic to finished video</span></a><a data-app="/creative-video-studio"><b>AI edit</b><span>Claude cuts your footage</span></a><a data-app="/carousel-studio"><b>Carousel</b><span>Slides for Instagram</span></a><a data-app="/projects"><b>Upload</b><span>Your clips, voice and images</span></a></div><div class="row"><a class="btn main" data-app="/">Open FlowForge</a><a class="btn" href="#top">Watch again</a></div></div></section>
+</main>
+<noscript><style>.copy{opacity:1;visibility:visible;transform:none;position:static}section{min-height:auto}</style></noscript>
+<script>
+/* Where FlowForge runs. Change this one line if the address changes. */
+window.FLOWFORGE_URL = "http://localhost:4173";
+</script>
+<script src="assets/three.min.js"></script>
+<script src="assets/frames.js?v=30"></script>
+<script src="assets/world.js?v=60"></script>
+</body>
+</html>

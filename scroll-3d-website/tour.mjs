@@ -1,0 +1,14 @@
+import fs from 'fs';import {spawn} from 'child_process';const [,,O,name,W,H,mob]=process.argv;const port=9500+(+W%89);const w=ms=>new Promise(r=>setTimeout(r,ms));
+const b=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new',`--user-data-dir=${O}/t_${name}`,`--remote-debugging-port=${port}`,`--window-size=${W},${H}`,'about:blank'],{stdio:'ignore'});
+let t;for(let i=0;i<30&&!t;i++){try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page')}catch{}await w(250)}
+const s=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>s.onopen=r);let n=0;const P={},E=[];s.onmessage=e=>{const m=JSON.parse(e.data);if(m.id)P[m.id](m.result);else if(m.method==='Runtime.exceptionThrown')E.push(m.params.exceptionDetails.exception?.description?.slice(0,200))};
+const c=(m,p={})=>new Promise(r=>{P[++n]=r;s.send(JSON.stringify({id:n,method:m,params:p}))}),ev=async x=>(await c('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true})).result?.value;
+await c('Runtime.enable');await c('Page.enable');await c('Emulation.setDeviceMetricsOverride',{width:+W,height:+H,deviceScaleFactor:1,mobile:!!mob});
+await c('Page.navigate',{url:'file:///C:/Users/hello/OneDrive/Desktop/FlowForge%20Website/index.html'});await w(5000);await ev("document.documentElement.style.scrollBehavior='auto'");
+let k=0;for(const id of ['top','topic','script','make','approve','publish']){await ev(`scrollTo(0,document.querySelector('#${id}').offsetTop+5)`);if(id==='approve')await ev("document.querySelector('#back').click()");await w(1900);
+ const o=await ev(`(()=>{const r=[...document.querySelectorAll('#${id} .copy>*, #${id} button, #${id} a')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);const nav=document.querySelector('.rail').getBoundingClientRect();return JSON.stringify({top:Math.round(Math.min(...r.map(b=>b.top))),bottom:Math.round(Math.max(...r.map(b=>b.bottom))),nav:[Math.round(nav.top),Math.round(nav.bottom)],over:document.documentElement.scrollWidth-innerWidth})})()`);console.log(name,id,o);
+ const r=await c('Page.captureScreenshot',{format:'jpeg',quality:85});fs.writeFileSync(`${O}/t_${name}_${k++}.jpg`,Buffer.from(r.data,'base64'))}
+
+console.log(name,'links',await ev("[...document.querySelectorAll('[data-app]')].map(a=>a.textContent.trim().slice(0,16)+' -> '+a.href).join(' | ')"));
+if(name==='d'){await ev("document.querySelectorAll('.rail a')[2].click()");await w(1500);console.log('step click', await ev("document.querySelector('section.on').id"));for(const p of ['/','/autonomous-trend-studio','/creative-video-studio','/carousel-studio','/projects']){const r=await fetch('http://localhost:4173'+p);console.log(p,r.status)}}
+console.log(name,'errors',E.length,E[0]||'');c('Browser.close');await w(400);b.kill();process.exit()
