@@ -27,3 +27,9 @@ Trim to the steady part.
 Feedback on the carousel: lines must NOT be drawn from the top or the side. They surface slowly from low to higher transparency in soft patches, with a TV look (small colour split, soft glow, slow bright band, faint scan lines), so the viewer wonders if they were always there. Then the flicker starts with one or two squares and spreads. Use this look for any new grid piece.
 - `grid_reel_cut.sh` makes graded 1080x1920 shots s/01.mp4...; each must cover previous flicker + clean + fade + flicker frames, or it freezes.
 - `python grid_reel.py 0 0 t.jpg check` shows one change; then render ranges in parallel and concat.
+
+## 360 clips to steady vertical shots + four styles (1 Jan 2027, Japan reel)
+- `eq360.py`: pipes an .insv as equirect frames; `flat()` crops a 1080x1920 view at any yaw/pitch/roll. `shots360_render.py`: keyframed yaw per shot, tracks shake on small frames, then corrects yaw/pitch/roll. hfov 58-70 looks natural.
+- `four_styles_reel.py`: one shot library, four edits: Film Diary (Garamond italic, grain, light leaks, film date), Cinema (4:5 in black, yellow English + Japanese subtitles), Bold (Bebas, whip cuts, colour split, kanji), Scrapbook (taped prints, stamp). `python four_styles_reel.py <1-4> test` draws a sample strip; check that before a full render. Rename the files back to eq.py / shots.py when reusing (they import each other).
+- Run at most TWO renders at once: three or more ran out of memory and left short clips without a clear error. Always count frames of every shot before joining.
+- Look at every shot with people at larger size; family may appear in a "scenery" shot.
