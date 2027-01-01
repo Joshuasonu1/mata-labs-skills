@@ -154,7 +154,7 @@ N={s:sum(r[1] for r in TL[s]) for s in TL}
 def audio(st):
     sr=48000; A=np.zeros((N[st]*1600,2)); p=0
     for n,L,o,g in TL[st]:
-        s=META["11" if n=="TRI" else n.replace("s","")]; sz=L*1600; t0=s[2]+o/30
+        s=META[{"TRI":"11","22":"11","23":"07","24":"14","28":"14","27":"13"}.get(n,n.replace("s",""))]; sz=L*1600; t0=s[2]+o/30
         if n=="01s": t0=.9
         b=subprocess.run(["ffmpeg","-v","error","-ss",str(t0),"-t",str(L/30),"-vn","-i",src(s[1]),"-map","0:a:0","-af","highpass=f=90","-ac","2","-ar","48000","-f","f32le","-"],capture_output=True).stdout
         a=np.frombuffer(b,np.float32).reshape(-1,2)[:sz].astype(float); a=np.clip(a*min(10**(-30/20)/(np.sqrt((a**2).mean())+1e-9),4),-.25,.25); k=min(2400,len(a)//3); e=np.ones(len(a)); e[:k]=np.linspace(0,1,k); e[-k:]=np.linspace(1,0,k); A[p:p+len(a)]+=a*e[:,None]; p+=sz
