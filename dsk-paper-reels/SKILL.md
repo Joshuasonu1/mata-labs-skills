@@ -25,3 +25,11 @@ Rules: "Dr. Dasoju Sravan Kumar", never Professor. No slash wipes, X marks or ca
 - No separate name strap and no second big DSK photo; the closing scene shows the CM.
 - `mkban.py` shows how a finished page is converted. Show a sample before redoing all videos.
 - Never name a helper `wave.py`: it breaks `auto.py` (Python's own `wave` module).
+
+## Lessons from Transfer Raj (2 Jan 2027)
+- Working example with the navy template: `Downloads/dsk mass reel/dsk_transfer_raj` (`full.html`, `full2.html`, `HANDOVER - Transfer Raj.md`).
+- When the voice says "Revanth Reddy", show his photo and hide DSK's banner photo and name. Never bring DSK's big photo in on "ముఖ్యమంత్రి గారు": he then looks like the CM. Hold the previous picture until the words end.
+- Do not repeat the opening at the end. End on DSK full screen with name strap, and hold about 0.8 s after the last word so it does not sound cut.
+- Props with no free photo: model in three.js (`prop2.html`), then print as a paper cut-out with `print_cut` from `cutp.py`.
+- Render in 4 parts with `ren2.py`. Re-render only the part that changed, then join again.
+- Check captions against the brief with a script, word for word. Level each voice line to -14 LUFS before joining.
